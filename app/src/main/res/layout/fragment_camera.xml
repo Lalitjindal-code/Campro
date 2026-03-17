@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <!-- Camera preview surface -->
+    <SurfaceView
+        android:id="@+id/surface_preview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Top bar: camera info -->
+    <LinearLayout
+        android:id="@+id/top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:background="@color/control_bg"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/tv_camera_info"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/control_text"
+            android:textSize="12sp"
+            android:text="Camera Info" />
+
+        <Button
+            android:id="@+id/btn_switch_camera"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="@string/btn_switch_camera"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Controls panel: bottom -->
+    <ScrollView
+        android:id="@+id/controls_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@color/control_bg"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="8dp">
+
+            <!-- FPS Selection -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="4dp">
+
+                <TextView
+                    android:layout_width="50dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lbl_fps"
+                    android:textColor="@color/control_text"
+                    android:textSize="12sp" />
+
+                <Spinner
+                    android:id="@+id/spinner_fps"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <!-- AE Toggle + ISO -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="4dp">
+
+                <ToggleButton
+                    android:id="@+id/toggle_ae"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:textOn="AE:M"
+                    android:textOff="AE:A"
+                    android:textSize="11sp"
+                    android:checked="false" />
+
+                <TextView
+                    android:id="@+id/tv_iso_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ISO:"
+                    android:textColor="@color/control_text"
+                    android:textSize="12sp"
+                    android:layout_marginStart="8dp" />
+
+                <TextView
+                    android:id="@+id/tv_iso_value"
+                    android:layout_width="40dp"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/accent"
+                    android:textSize="12sp" />
+
+                <SeekBar
+                    android:id="@+id/seek_iso"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:enabled="false" />
+            </LinearLayout>
+
+            <!-- Shutter Speed -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="4dp">
+
+                <TextView
+                    android:layout_width="50dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lbl_shutter"
+                    android:textColor="@color/control_text"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tv_shutter_value"
+                    android:layout_width="60dp"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/accent"
+                    android:textSize="12sp" />
+
+                <SeekBar
+                    android:id="@+id/seek_shutter"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:enabled="false" />
+            </LinearLayout>
+
+            <!-- Exposure Compensation -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="4dp">
+
+                <TextView
+                    android:layout_width="50dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lbl_ev"
+                    android:textColor="@color/control_text"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tv_ev_value"
+                    android:layout_width="40dp"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/accent"
+                    android:textSize="12sp" />
+
+                <SeekBar
+                    android:id="@+id/seek_ev"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <!-- AF Toggle + Focus Distance -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="4dp">
+
+                <ToggleButton
+                    android:id="@+id/toggle_af"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:textOn="AF:M"
+                    android:textOff="AF:A"
+                    android:textSize="11sp"
+                    android:checked="false" />
+
+                <TextView
+                    android:id="@+id/tv_focus_value"
+                    android:layout_width="40dp"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/accent"
+                    android:textSize="12sp"
+                    android:layout_marginStart="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seek_focus"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:enabled="false" />
+            </LinearLayout>
+
+            <!-- White Balance -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="4dp">
+
+                <TextView
+                    android:layout_width="50dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lbl_wb"
+                    android:textColor="@color/control_text"
+                    android:textSize="12sp" />
+
+                <Spinner
+                    android:id="@+id/spinner_wb"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <!-- Manual Kelvin (visible when WB = Manual) -->
+            <LinearLayout
+                android:id="@+id/layout_kelvin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="4dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="50dp"
+                    android:layout_height="wrap_content"
+                    android:text="K"
+                    android:textColor="@color/control_text"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tv_kelvin_value"
+                    android:layout_width="50dp"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/accent"
+                    android:textSize="12sp" />
+
+                <SeekBar
+                    android:id="@+id/seek_kelvin"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <!-- Video Stabilization Toggle -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="4dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Stabilization:"
+                    android:textColor="@color/control_text"
+                    android:textSize="12sp"
+                    android:layout_weight="1" />
+
+                <ToggleButton
+                    android:id="@+id/toggle_stabilization"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:textOn="ON"
+                    android:textOff="OFF"
+                    android:textSize="11sp"
+                    android:checked="false" />
+            </LinearLayout>
+
+            <!-- Record button & Timer -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="4dp">
+
+                <TextView
+                    android:id="@+id/tv_record_timer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="00:00:00"
+                    android:textColor="@color/record_red"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/btn_record"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="@string/btn_record"
+                    android:backgroundTint="@color/record_red" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>
+

@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">ProxCamera</string>
+    <string name="btn_record">Record</string>
+    <string name="btn_stop">Stop</string>
+    <string name="btn_switch_camera">Switch</string>
+    <string name="lbl_iso">ISO</string>
+    <string name="lbl_shutter">Shutter</string>
+    <string name="lbl_focus">Focus</string>
+    <string name="lbl_wb">WB</string>
+    <string name="lbl_ev">EV</string>
+    <string name="lbl_fps">FPS</string>
+    <string name="lbl_auto">AUTO</string>
+    <string name="lbl_manual">MANUAL</string>
+    <string name="permission_camera_required">Camera permission is required</string>
+    <string name="permission_audio_required">Audio permission is required</string>
+</resources>
